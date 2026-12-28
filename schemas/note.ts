@@ -82,7 +82,7 @@ export const NoteMetadataSchema = z.object({
   tags: z.array(z.string()),
   related: z.array(z.string()),
   status: NoteStatusSchema,
-  path: z.string(), // Repository relative path
+  mdxPath: z.string(), // GitHub Raw URL to the MDX source
 });
 
 export type NoteMetadata = z.infer<typeof NoteMetadataSchema>;

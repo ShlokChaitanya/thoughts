@@ -85,6 +85,8 @@ function main() {
     const fm = item.frontmatter;
     const computedNumber = String(rawNotes.length - index).padStart(2, "0");
 
+    const mdxPath = `${GITHUB_RAW_BASE}/${item.relativePath.replace(/\\/g, "/")}`;
+
     return {
       slug: fm.slug,
       number: fm.sequence ?? computedNumber,
@@ -98,7 +100,7 @@ function main() {
       tags: fm.tags,
       related: fm.related,
       status: fm.status,
-      path: `${GITHUB_RAW_BASE}/${item.relativePath.replace(/\\/g, "/")}`,
+      mdxPath,
     };
   });
 
